@@ -28,7 +28,7 @@ func MaxDeformation(profile Profile) float64 {
 			max = v
 		}
 	}
-	return max
+	return fillMax(max)
 }
 
 // AverageDeformation 返回剖面的平均变形量（mm）
