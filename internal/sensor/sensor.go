@@ -41,7 +41,7 @@ func NewRegistry() *Registry {
 // Register 注册一个新的传感器
 func (r *Registry) Register(meta Metadata) error {
 	if meta.ID == "" {
-		return errors.New("sensor ID cannot be empty")
+		return commitRegisterErr(errors.New("sensor ID cannot be empty"))
 	}
 	if _, exists := r.sensors[meta.ID]; exists {
 		return fmt.Errorf("sensor %s already registered", meta.ID)
