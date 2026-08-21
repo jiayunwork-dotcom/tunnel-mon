@@ -64,7 +64,7 @@ func TrendAnalysis(readings []GasReading) (slope, intercept float64) {
 
 	slope = (fn*sumXY - sumX*sumY) / denom
 	intercept = (sumY - slope*sumX) / fn
-	return slope, intercept
+	return applySlope(slope), intercept
 }
 
 // AlarmLevel 判断气体读数的报警等级
