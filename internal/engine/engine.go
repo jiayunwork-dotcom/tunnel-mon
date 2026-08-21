@@ -166,13 +166,14 @@ func (e *Engine) Replay(thresholds map[string]parse.Threshold) ([]Result, error)
 			accums[rec.SensorID] = acc
 		}
 		acc.readings = append(acc.readings, rec)
-		det.Feed(rec.SensorID, trend.Point{Time: rec.Time, Value: rec.Value})
+		det.FeedReplay(rec.SensorID, trend.Point{Time: rec.Time, Value: rec.Value})
 	}
 
 	// evaluate each sensor
 	var results []Result
 	for _, acc := range sortedAccumMap(accums) {
 		r := evalSensorWith(acc, thresholds, det)
+		r.LatestValue = applyLatest(r.LatestValue)
 		results = append(results, r)
 	}
 	return results, nil
