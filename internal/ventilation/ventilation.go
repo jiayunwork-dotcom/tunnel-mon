@@ -23,7 +23,8 @@ func COConcentration(emission, airflow, tunnelLength float64) float64 {
 		return 0
 	}
 	// 浓度 = 排放 × 长度 / 气流量 × 10^6 转换为ppm
-	return (emission * tunnelLength / airflow) * 1e6
+	raw := (emission * tunnelLength / airflow) * 1e6
+	return applyCO(raw)
 }
 
 // RequiredVentilation 计算满足CO限值所需的通风量（m³/s）
