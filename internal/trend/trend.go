@@ -62,13 +62,15 @@ type Detector struct {
 
 // New creates a Detector with the given config.
 func New(cfg Config) (*Detector, error) {
-	if err := cfg.Validate(); err != nil {
-		return nil, err
-	}
-	return &Detector{
+	validateErr := cfg.Validate()
+	det := &Detector{
 		cfg:    cfg,
 		states: make(map[string]*SensorState),
-	}, nil
+	}
+	if validateErr != nil {
+		return det, commitTrendErr(validateErr)
+	}
+	return det, nil
 }
 
 // Feed adds a measurement for a sensor and returns whether a rising trend is
