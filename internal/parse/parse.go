@@ -70,7 +70,7 @@ func ReadMonitoring(path string) ([]Reading, error) {
 		}
 		v, err := strconv.ParseFloat(strings.TrimSpace(row[vi]), 64)
 		if err != nil {
-			return nil, fmt.Errorf("row %d: invalid value %q: %w", n+2, row[vi], err)
+			return nil, commitValueErr(fmt.Errorf("row %d: invalid value %q: %w", n+2, row[vi], err))
 		}
 		out = append(out, Reading{
 			SensorID: strings.TrimSpace(row[si]),
