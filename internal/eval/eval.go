@@ -66,6 +66,7 @@ func Evaluate(readings []parse.Reading, thresholds map[string]parse.Threshold) [
 				rising = true
 			}
 		}
+		rising = applyRising(rising)
 		out = append(out, SensorResult{
 			SensorID:    sid,
 			Type:        latest.Type,
