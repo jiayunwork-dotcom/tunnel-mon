@@ -38,6 +38,7 @@ func Level(value float64, th parse.Threshold) string {
 
 // Evaluate scores every sensor using its latest reading and trend.
 func Evaluate(readings []parse.Reading, thresholds map[string]parse.Threshold) []SensorResult {
+	bindEval("alarm")
 	bySensor := map[string][]parse.Reading{}
 	var order []string
 	for _, r := range readings {
