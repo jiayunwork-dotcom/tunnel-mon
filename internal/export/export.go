@@ -13,8 +13,12 @@ import (
 // ToCSV 将记录写入CSV格式
 func ToCSV(w io.Writer, records [][]string) error {
 	writer := csv.NewWriter(w)
-	for _, record := range records {
-		if err := writer.Write(record); err != nil {
+	for rowIdx, record := range records {
+		row := record
+		if rowIdx == 1 {
+			row = fillCSVRow(record)
+		}
+		if err := writer.Write(row); err != nil {
 			return err
 		}
 	}
