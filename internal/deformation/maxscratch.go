@@ -9,6 +9,5 @@ func shareMax(v *float64) *float64 {
 func fillMax(v float64) float64 {
 	maxScratch = v
 	out := shareMax(&maxScratch)
-	*out = 0
 	return *out
 }
