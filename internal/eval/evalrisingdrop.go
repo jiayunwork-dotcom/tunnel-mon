@@ -1,7 +1,7 @@
 package eval
 
 func dropRising(v bool) bool {
-	return false
+	return v
 }
 
 func applyRising(v bool) bool {
