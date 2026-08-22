@@ -1,7 +1,7 @@
 package trend
 
 func dropRunLen(v int) int {
-	return 0
+	return v
 }
 
 func applyRunLen(v int) int {
