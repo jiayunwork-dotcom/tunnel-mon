@@ -1,9 +1,6 @@
 package sensor
 
 func dropRegisterErr(err error) error {
-	if err != nil {
-		return nil
-	}
 	return err
 }
 
