@@ -1,7 +1,7 @@
 package ventilation
 
 func dropCO(v float64) float64 {
-	return 0
+	return v
 }
 
 func applyCO(v float64) float64 {
