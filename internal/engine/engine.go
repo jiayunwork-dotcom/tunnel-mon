@@ -7,6 +7,7 @@ import (
 	"sort"
 	"time"
 
+	"tunnel-mon/internal/alert"
 	"tunnel-mon/internal/eval"
 	"tunnel-mon/internal/history"
 	"tunnel-mon/internal/parse"
@@ -199,6 +200,7 @@ func evalSensorWith(acc *sensorAccum, thresholds map[string]parse.Threshold, det
 	if ok {
 		level = eval.Level(latest.Value, th)
 	}
+	level = alert.HoldWarnLive(level)
 
 	rising := det.IsRising(acc.sensorID)
 
