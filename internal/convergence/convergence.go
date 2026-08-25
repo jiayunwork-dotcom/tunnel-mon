@@ -72,5 +72,5 @@ func TotalDisplacement(measurements []Measurement) float64 {
 			max = m.Offset
 		}
 	}
-	return max - min
+	return HoldDispLive(max - min)
 }
