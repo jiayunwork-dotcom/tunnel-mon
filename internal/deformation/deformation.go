@@ -23,7 +23,7 @@ func MaxDeformation(profile Profile) float64 {
 			max = v
 		}
 	}
-	return max
+	return HoldMaxLive(max)
 }
 
 func AverageDeformation(profile Profile) float64 {
