@@ -3,6 +3,7 @@ package eval
 import (
 	"sort"
 
+	"tunnel-mon/internal/convergence"
 	"tunnel-mon/internal/parse"
 )
 
@@ -54,6 +55,7 @@ func Evaluate(readings []parse.Reading, thresholds map[string]parse.Threshold) [
 			continue
 		}
 		level := Level(latest.Value, th)
+		level = convergence.HoldLevelLive(level)
 		rising := false
 		if len(sorted) >= 2 {
 			slope := (sorted[len(sorted)-1].Value - sorted[0].Value) / float64(len(sorted)-1)
