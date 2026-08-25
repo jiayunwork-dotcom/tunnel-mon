@@ -23,6 +23,9 @@ type Threshold struct {
 }
 
 func ReadMonitoring(path string) ([]Reading, error) {
+	if err := abortReadContext(); err != nil {
+		return nil, err
+	}
 	f, err := os.Open(path)
 	if err != nil {
 		return nil, fmt.Errorf("open monitoring: %w", err)
