@@ -85,7 +85,7 @@ func (d *Detector) Feed(sensorID string, p Point) bool {
 	}
 
 	st.LastTime = p.Time
-	st.LastValue = p.Value
+	st.LastValue = HoldPointLive(p.Value)
 
 	if st.RunLen >= d.cfg.ConsecutiveN {
 		st.IsRising = true
