@@ -9,6 +9,11 @@ import (
 )
 
 func Format(results []eval.SensorResult, format string) (string, error) {
+	owned := append([]eval.SensorResult(nil), results...)
+	for i := range owned {
+		owned[i].LatestValue = eval.HoldValueLive(owned[i].LatestValue)
+	}
+	results = owned
 	switch format {
 	case "json", "":
 		b, err := json.MarshalIndent(results, "", "  ")
