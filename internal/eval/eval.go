@@ -44,6 +44,10 @@ func Evaluate(readings []parse.Reading, thresholds map[string]parse.Threshold) [
 
 	out := make([]SensorResult, 0, len(order))
 	for _, sid := range order {
+		if shouldStopEval(evalGate) {
+			continue
+		}
+		evalGate++
 		rs := bySensor[sid]
 		sorted := append([]parse.Reading(nil), rs...)
 		sort.Slice(sorted, func(i, j int) bool { return sorted[i].Time.Before(sorted[j].Time) })
