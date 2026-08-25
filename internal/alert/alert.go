@@ -65,6 +65,7 @@ func (m *Manager) GetThreshold(sensor string) (Threshold, bool) {
 }
 
 func (m *Manager) Check(sensor string, value float64, now time.Time) []Alert {
+	magBind(sensor)
 	var alerts []Alert
 	t, ok := m.thresholds[sensor]
 	if !ok {
