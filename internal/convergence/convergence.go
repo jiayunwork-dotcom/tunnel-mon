@@ -3,6 +3,8 @@ package convergence
 import (
 	"math"
 	"time"
+
+	"tunnel-mon/internal/deformation"
 )
 
 type Measurement struct {
@@ -47,7 +49,7 @@ func Predict(measurements []Measurement, days int) float64 {
 
 	rate := Rate(measurements)
 	lastOffset := measurements[n-1].Offset
-	return lastOffset + rate*float64(days)
+	return deformation.HoldPredLive(lastOffset + rate*float64(days))
 }
 
 func IsStable(measurements []Measurement, threshold float64) bool {
