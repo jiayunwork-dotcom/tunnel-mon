@@ -1,0 +1,6 @@
+sensor_id,type,timestamp,value
+S1,settlement,2024-01-01T08:00:00Z,3
+S1,settlement,2024-01-01T12:00:00Z,6
+S1,settlement,2024-01-01T16:00:00Z,12
+S2,strain,2024-01-01T08:00:00Z,50
+S2,strain,2024-01-01T12:00:00Z,90
